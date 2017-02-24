@@ -8,6 +8,11 @@ I personally have deployed this to GreenGeeks Hosting, DigitalOcean ($5) and sel
 1. Install LAMP stack (Apache2, MySQL, PHP 5.x) [DigitalOcean Ubuntu 14 LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04)
 1. Add Swap to the server, this improves performance [DigitalOcean Adding SWAP](https://www.digitalocean.com/community/tutorials/how-to-add-swap-on-ubuntu-14-04)
 2. Install PHPMyAdmin, will assist in maintenance [DigitalOcean Secure PHPMyAdmin Install](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-on-ubuntu-14-04)
+3. Add Ondrej Sury PPA
+```
+sudo add-apt-repository ppa:ondrej/php
+sudo apt-get update
+```
 3. Install PHP Bz2 `apt-get install php5.6-bz2` then `phpenmod bz2`, restart server or Apache2
 4. Clone Git Repository to `/var/www/html` this will create a folder called 'amsys'
 5. Edit `/etc/apache2/sites-enabled/000-default.conf` and add new VirtualHost using your own information.  The important parts are the DocumentRoot and Directory configuration.
