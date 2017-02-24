@@ -32,8 +32,7 @@ sudo apt-get update
 6. Navigate to `/var/www/html/amsys` and download/install [Composer](https://getcomposer.org/download/) with the commands on the site.
 7. Using PHPMyAdmin create two databases, one is for Amsys data, the other is for Eve SDE data.  Create a user and GRANT full access on both databases
 8. Install dependencies by running `php composer.phar install`, if you a 'Killed' message see Troubleshooting below
- * Accept all defaults when prompted for database_name, database_user, etc.  We edit these later
- * You will get a red error box, this is normal
+ * Provide configuration details when prompted (These can be edit later via amsys/app/config/parameters.yml)
 9. Fix permissions on the application, from the `/var/www/html/amsys` directory, run the following (If ACL isn't installed you will need to `sudo apt-get install acl`, as of Ubuntu 12 ACL is already enabled on the filesystem)
 ```
 HTTPDUSER=`ps axo user,comm | grep -E '[a]pache|[h]ttpd|[_]www|[w]ww-data|[n]ginx' | grep -v root | head -1 | cut -d\  -f1`
