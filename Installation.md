@@ -3,7 +3,7 @@ AmSYS
 AmSYS, developed for The Amarr Republic/Allied Industries, is an application designed to assist in Eve Online Corp or Alliance logistics activities.
 
 #### Deployment Guide
-I personally have deployed this to remote hosted (DigitalOcean - $5/month) Ubuntu 16 and self hosted Ubuntu 16, Windows, and MacOS.
+I personally have deployed this to remote hosted (DigitalOcean - $5/month) Ubuntu 16 and self hosted Ubuntu 16, Windows, and MacOS. The following guide will explain how to install on Ubuntu 16 (specifically using DigitalOcean, although it should apply to any Ubuntu 16 server).
 
 1. Install LAMP stack (Apache2, MySQL, PHP 7.x) [DigitalOcean Ubuntu 16 LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04)
 1. If running with low available memory, add Swap to the server - this improves performance [DigitalOcean Adding SWAP](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04)
