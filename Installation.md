@@ -1,13 +1,13 @@
 AmSYS
 =====
-AmSYS developed for The Amarr Republic/Allied Industries is an application designed to assist in Eve Online Corp buyback activities.
+AmSYS, developed for The Amarr Republic/Allied Industries, is an application designed to assist in Eve Online Corp or Alliance logistics activities.
 
 #### Deployment Guide
-I personally have deployed this to GreenGeeks Hosting, DigitalOcean ($5) and self hosted Ubuntu 14 LTS.
+I personally have deployed this to remote hosted (DigitalOcean - $5/month) Ubuntu 16 and self hosted Ubuntu 16, Windows, and MacOS.
 
-1. Install LAMP stack (Apache2, MySQL, PHP 5.x) [DigitalOcean Ubuntu 14 LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-14-04)
-1. Add Swap to the server, this improves performance [DigitalOcean Adding SWAP](https://www.digitalocean.com/community/tutorials/how-to-add-swap-on-ubuntu-14-04)
-2. Install PHPMyAdmin, will assist in maintenance [DigitalOcean Secure PHPMyAdmin Install](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-on-ubuntu-14-04)
+1. Install LAMP stack (Apache2, MySQL, PHP 7.x) [DigitalOcean Ubuntu 16 LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04)
+1. If running with low available memory, add Swap to the server - this improves performance [DigitalOcean Adding SWAP](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04)
+2. Install PHPMyAdmin, will assist in maintenance [DigitalOcean Secure PHPMyAdmin Install](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-on-ubuntu-16-04)
 3. Add Ondrej Sury PPA
 ```
 sudo add-apt-repository ppa:ondrej/php
