@@ -1,20 +1,25 @@
 AmSYS
 =====
-AmSYS, developed for The Amarr Republic/Allied Industries, is an application designed to assist in Eve Online Corp or Alliance logistics activities.
+AmSYS, originally developed for The Amarr Republic/Allied Industries, is an application designed to assist in Eve Online Corp or Alliance logistical activities.
 
 #### Deployment Guide
 I personally have deployed this to remote hosted (DigitalOcean - $5/month) Ubuntu 16 and self hosted Ubuntu 16, Windows, and MacOS. The following guide will explain how to install on Ubuntu 16 (specifically using DigitalOcean, although it should apply to any Ubuntu 16 server).
 
 1. Install LAMP stack (Apache2, MySQL, PHP 7.x) [DigitalOcean Ubuntu 16 LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04)
 1. If running with low available memory, add Swap to the server - this improves performance [DigitalOcean Adding SWAP](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04)
-2. Install PHPMyAdmin, will assist in maintenance [DigitalOcean Secure PHPMyAdmin Install](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-on-ubuntu-16-04)
-3. Add Ondrej Sury PPA
+2. Install PHPMyAdmin, it will assist with database maintenance [DigitalOcean Secure PHPMyAdmin Install](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-on-ubuntu-16-04)
+3. Install php7-zip and bz2
 ```
-sudo add-apt-repository ppa:ondrej/php
-sudo apt-get update
+sudo apt-get install php7.0-zip
+sudo apt-get install php7.0-bz2
+
 ```
-3. Install PHP Bz2 `apt-get install php5.6-bz2` then `phpenmod bz2`, restart server or Apache2
 4. Clone Git Repository to `/var/www/html` this will create a folder called 'amsys'
+```
+
+cd /var/www/html
+git clone https://github.com/binarygod/AmSYS.git
+```
 5. Edit `/etc/apache2/sites-enabled/000-default.conf` and add new VirtualHost using your own information.  The important parts are the DocumentRoot and Directory configuration.
 ```
 <VirtualHost *:80>
@@ -44,7 +49,11 @@ sudo setfacl -dR -m u:"$HTTPDUSER":rwX -m u:`whoami`:rwX app/cache app/logs
 12. Run `php app/console amsys:settings:populate` to create default settings
 13. Run `php app/console amsys:sde:update` to download latest SDE from Fuzzworks
 14. Run `php app/console amsys:cache:update` to pull all Ore/Minerals/Ice/Gas/PI prices and create the cache
-15. Navigate to the web address and you should see login page
+15. Restart Apache
+```
+sudo systemctl restart apache2 
+```
+16. Navigate to the web address (the the virtual host points to) and you should see the login page
 
 ### Creating User Account
 1. Navigate to http://your.com/register and register an account, API is used ONLY to confirm that you own that character
