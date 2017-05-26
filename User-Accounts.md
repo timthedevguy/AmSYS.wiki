@@ -3,7 +3,7 @@ After installing AmSYS to your server, configuring the properties file, and runn
 ### Creating Admin User Account
 The first account you create should be your own System Admin account.  This allows you to modify configurations and control access for other users. 
 1. Navigate to http://your.com/ (wherever the virtual host for AmSYS is configured for) and sign in using EveSSO.  The first time any user signs in, an account is automatically created for them in the Users table with a default ROLE.
-2. To change your own ROLE, log in to PHPMyAdmin and load the Users table.  Change `role` from ROLE_MEMBER to ROLE_SYSTEM_ADMIN and save.
+2. To change your own ROLE, log in to PHPMyAdmin and load the Users table.  Change `override_role` from ROLE_MEMBER to ROLE_SYSTEM_ADMIN and save.
 3. Logout of AmSYS and log back in, you now have system admin permissions!
 
 
